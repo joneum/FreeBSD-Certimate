@@ -18,7 +18,11 @@ network access) and because npm packages ship prebuilt platform binaries.
 
 | File | Content |
 |---|---|
-| `buildkit` | The `ui/node_modules` tree needed to build the web interface, installed from the pinned `package-lock.json` of the upstream release |
+| `buildkit` | The `ui/node_modules` tree needed to build the web interface, installed from the pinned `package-lock.json` of the upstream release, and the `vendor` tree with the Go modules of the server |
+
+The Go modules are vendored without the providers for China Mobile eCloud
+(`cmcccloud`): the eCloud SDK they need carries no license, so neither the
+archive nor the FreeBSD package contains it.
 
 ## Rebuilding the archive
 
@@ -27,7 +31,7 @@ network access) and because npm packages ship prebuilt platform binaries.
     sh make-kits.sh 0.4.40 /path/to/output
 
 It needs a network connection, Node.js 24 or newer with npm 11.10 or
-newer, xz and fetch(1), and has to run on FreeBSD amd64 because the npm
+newer, Go 1.26, xz and fetch(1), and has to run on FreeBSD amd64 because the npm
 packages bring native binaries for the platform they are installed on.
 The install scripts of the npm packages are not run.  At the end the
 script prints the SHA256 sum for the `distinfo` file of the port.

@@ -38,10 +38,10 @@ script prints the SHA256 sum for the `distinfo` file of the port.
 
 ## Licensing
 
-Certimate is licensed under the MIT License. The npm packages in the
-archive are covered by their respective upstream licenses.
+Certimate is licensed under the MIT License. The npm packages and Go
+modules in the archive are covered by their respective upstream licenses.
 
-What is in this repository, the README and nothing else, is
+What is in this repository, the README and `make-kits.sh`, is
 BSD 2-Clause, see [LICENSE](LICENSE). That covers neither the release
 artifacts nor anything they are built from.
 
